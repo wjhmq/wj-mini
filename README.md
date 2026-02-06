@@ -1,6 +1,26 @@
-# 微信小程序项目
+# 微信小程序项目 (Taro + React)
 
-这是一个功能完整的微信小程序项目，包含首页、资料（H5嵌入）、我的三个Tab页面，以及完整的登录、授权、隐私协议等功能。
+> 🎉 **项目已重构为 Taro + React 版本！**
+
+这是一个基于 **Taro 3.6 + React 18** 的跨平台小程序项目，包含首页、资料（H5嵌入）、我的三个Tab页面，以及完整的登录、授权、隐私协议等功能。
+
+## 🔄 版本说明
+
+本项目有两个版本，通过 Git 分支管理：
+
+- **`master` 分支**: 原生微信小程序版本（保留）
+- **`taro-refactor` 分支**: Taro + React 重构版本（推荐使用）⭐
+
+**查看当前分支**: `git branch`
+**切换分支**: `git checkout taro-refactor` 或 `git checkout master`
+
+## 📚 完整文档
+
+- **[TARO_REFACTOR.md](./TARO_REFACTOR.md)**: Taro 重构详细技术文档 ⭐
+- **[REFACTOR_SUMMARY.md](./REFACTOR_SUMMARY.md)**: 重构总结和对比分析
+- **[H5_GUIDE.md](./H5_GUIDE.md)**: H5 页面打开方案
+- **[API.md](./API.md)**: API 接口文档
+- **[QUICK_START.md](./QUICK_START.md)**: 快速开始指南
 
 ## ✨ 重要特性：通用H5页面打开方案
 
@@ -132,7 +152,46 @@ navigator.openH5({
 })
 ```
 
-## 使用说明
+## 🚀 快速开始 (Taro 版本)
+
+### 1. 安装依赖
+
+```bash
+npm install
+# 或
+yarn install
+```
+
+### 2. 开发模式
+
+```bash
+# 微信小程序
+npm run dev:weapp
+
+# H5
+npm run dev:h5
+```
+
+### 3. 使用微信开发者工具
+
+1. 打开微信开发者工具
+2. 选择项目根目录
+3. 导入 `dist` 目录
+4. 开始开发！
+
+### 4. 生产构建
+
+```bash
+npm run build:weapp
+```
+
+详细说明请查看 **[TARO_REFACTOR.md](./TARO_REFACTOR.md)**
+
+---
+
+## 📖 原生版本使用说明
+
+> 以下是原生小程序版本的说明（`master` 分支）
 
 ### 1. 配置小程序 AppID
 打开 `project.config.json`，修改 `appid` 字段为你的小程序 AppID：
