@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>资料页面</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1296db 0%, #0e7ac4 100%);
+      color: #fff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-card h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .info-value {
+      color: #333;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 15px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background-color: #1296db;
+      color: #fff;
+    }
+
+    .btn-success {
+      background-color: #07c160;
+      color: #fff;
+    }
+
+    .btn-warning {
+      background-color: #ff6146;
+      color: #fff;
+    }
+
+    .btn-info {
+      background-color: #ffc300;
+      color: #333;
+    }
+
+    .btn:active {
+      opacity: 0.8;
+      transform: scale(0.98);
+    }
+
+    .log-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .log-section h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .log-list {
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .log-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .log-time {
+      color: #999;
+      margin-right: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+
+    .status-success {
+      background-color: #e7f9f0;
+      color: #07c160;
+    }
+
+    .status-error {
+      background-color: #ffe7e7;
+      color: #ff6146;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📄 资料页面</h1>
+      <p>这是嵌入在小程序中的H5页面</p>
+    </div>
+
+    <div class="info-card">
+      <h2>📱 小程序信息</h2>
+      <div class="info-item">
+        <span class="info-label">登录状态</span>
+        <span class="info-value" id="loginStatus">未知</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">用户ID</span>
+        <span class="info-value" id="userId">-</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">用户昵称</span>
+        <span class="info-value" id="userName">-</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Token</span>
+        <span class="info-value" id="token" style="word-break: break-all; font-size: 12px;">-</span>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="requestUserInfo()">获取用户信息</button>
+      <button class="btn btn-success" onclick="requestLocation()">获取位置</button>
+      <button class="btn btn-warning" onclick="chooseImage()">选择图片</button>
+      <button class="btn btn-info" onclick="showToast()">显示提示</button>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="navigateToHome()">跳转首页</button>
+      <button class="btn btn-success" onclick="navigateBack()">返回上一页</button>
+      <button class="btn btn-warning" onclick="showModal()">显示弹窗</button>
+      <button class="btn btn-info" onclick="clearLogs()">清空日志</button>
+    </div>
+
+    <div class="log-section">
+      <h2>📋 通信日志</h2>
+      <div class="log-list" id="logList">
+        <div class="log-item">
+          <span class="log-time">[系统]</span>
+          <span>H5页面加载完成，等待与小程序通信...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 微信小程序 WebView JS-SDK
+    // 实际使用时需要引入：https://res.wx.qq.com/open/js/jweixin-1.6.0.js
+    // <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+
+    // 日志记录
+    function addLog(message, type = 'info') {
+      const logList = document.getElementById('logList');
+      const logItem = document.createElement('div');
+      logItem.className = 'log-item';
+
+      const time = new Date().toLocaleTimeString();
+      const status = type === 'error' ? '<span class="status status-error">失败</span>' : '<span class="status status-success">成功</span>';
+
+      logItem.innerHTML = `<span class="log-time">[${time}]</span><span>${message}</span>${status}`;
+      logList.appendChild(logItem);
+
+      // 滚动到底部
+      logList.scrollTop = logList.scrollHeight;
+    }
+
+    // 清空日志
+    function clearLogs() {
+      const logList = document.getElementById('logList');
+      logList.innerHTML = '<div class="log-item"><span class="log-time">[系统]</span><span>日志已清空</span></div>';
+    }
+
+    // 解析URL参数
+    function getUrlParams() {
+      const params = {};
+      const search = window.location.search.substring(1);
+      if (search) {
+        search.split('&').forEach(param => {
+          const [key, value] = param.split('=');
+          params[key] = decodeURIComponent(value);
+        });
+      }
+      return params;
+    }
+
+    // 初始化页面
+    function initPage() {
+      const params = getUrlParams();
+      addLog('页面初始化完成');
+
+      // 从URL参数中获取用户信息
+      if (params.token) {
+        document.getElementById('token').textContent = params.token.substring(0, 20) + '...';
+        addLog('从URL获取到token');
+      }
+
+      if (params.hasLogin === '1') {
+        document.getElementById('loginStatus').textContent = '已登录';
+        addLog('用户已登录');
+      } else {
+        document.getElementById('loginStatus').textContent = '未登录';
+      }
+
+      if (params.userInfo) {
+        try {
+          const userInfo = JSON.parse(params.userInfo);
+          updateUserInfo(userInfo);
+          addLog('从URL获取到用户信息');
+        } catch (e) {
+          console.error('解析用户信息失败', e);
+        }
+      }
+    }
+
+    // 更新用户信息显示
+    function updateUserInfo(userInfo) {
+      if (userInfo) {
+        document.getElementById('userId').textContent = userInfo.id || '-';
+        document.getElementById('userName').textContent = userInfo.nickname || '-';
+        document.getElementById('loginStatus').textContent = '已登录';
+      }
+    }
+
+    // 向小程序发送消息
+    function postMessageToMiniProgram(data) {
+      // 注意：由于没有引入真实的 wx js-sdk，这里使用 wx.miniProgram 的模拟
+      // 实际使用时，需要引入微信 JS-SDK
+      if (typeof wx !== 'undefined' && wx.miniProgram) {
+        wx.miniProgram.postMessage({
+          data: data
+        });
+        addLog(`向小程序发送消息: ${data.action}`);
+      } else {
+        addLog('无法与小程序通信（开发环境）', 'error');
+        console.log('模拟发送消息到小程序:', data);
+      }
+    }
+
+    // 请求获取用户信息
+    function requestUserInfo() {
+      postMessageToMiniProgram({
+        action: 'getUserInfo'
+      });
+    }
+
+    // 请求获取位置
+    function requestLocation() {
+      postMessageToMiniProgram({
+        action: 'getLocation'
+      });
+    }
+
+    // 选择图片
+    function chooseImage() {
+      postMessageToMiniProgram({
+        action: 'chooseImage',
+        data: {
+          count: 1
+        }
+      });
+    }
+
+    // 显示提示
+    function showToast() {
+      postMessageToMiniProgram({
+        action: 'showToast',
+        data: {
+          title: 'Hello from H5',
+          icon: 'success'
+        }
+      });
+    }
+
+    // 跳转首页
+    function navigateToHome() {
+      postMessageToMiniProgram({
+        action: 'navigateTo',
+        data: {
+          url: '/pages/home/home'
+        }
+      });
+    }
+
+    // 返回上一页
+    function navigateBack() {
+      postMessageToMiniProgram({
+        action: 'navigateBack'
+      });
+    }
+
+    // 显示弹窗
+    function showModal() {
+      postMessageToMiniProgram({
+        action: 'showModal',
+        data: {
+          title: '来自H5的弹窗',
+          content: '这是从H5页面触发的小程序弹窗'
+        }
+      });
+    }
+
+    // 监听来自小程序的消息
+    // 注意：实际使用时需要使用 wx.miniProgram.getEnv 等API
+    window.addEventListener('message', function(event) {
+      console.log('收到小程序消息:', event.data);
+      const data = event.data;
+
+      if (data.action === 'userInfo') {
+        updateUserInfo(data.userInfo);
+        if (data.token) {
+          document.getElementById('token').textContent = data.token.substring(0, 20) + '...';
+        }
+        addLog('收到用户信息');
+      } else if (data.action === 'location') {
+        addLog(`收到位置信息: ${data.location.latitude}, ${data.location.longitude}`);
+      } else if (data.action === 'imageSelected') {
+        addLog(`选择了${data.images.length}张图片`);
+      } else if (data.action === 'loginStatusChange') {
+        document.getElementById('loginStatus').textContent = data.hasLogin ? '已登录' : '未登录';
+        addLog('登录状态变更: ' + (data.hasLogin ? '已登录' : '未登录'));
+      }
+    });
+
+    // 页面加载完成后初始化
+    window.onload = initPage;
+  </script>
+</body>
+</html>

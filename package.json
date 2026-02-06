@@ -1,0 +1,44 @@
+{
+  "name": "wj-mini",
+  "version": "1.0.0",
+  "description": "基于 Taro + React 的微信小程序项目",
+  "main": "index.js",
+  "scripts": {
+    "build:weapp": "taro build --type weapp",
+    "dev:weapp": "npm run build:weapp -- --watch",
+    "build:h5": "taro build --type h5",
+    "dev:h5": "npm run build:h5 -- --watch",
+    "lint": "eslint src --ext .js,.jsx,.ts,.tsx"
+  },
+  "keywords": [
+    "taro",
+    "react",
+    "weapp",
+    "miniprogram"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@tarojs/components": "^3.6.31",
+    "@tarojs/plugin-framework-react": "^3.6.31",
+    "@tarojs/plugin-platform-weapp": "^3.6.31",
+    "@tarojs/react": "^3.6.31",
+    "@tarojs/runtime": "^3.6.31",
+    "@tarojs/taro": "^3.6.31",
+    "@tarojs/plugin-html": "^3.6.31",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@tarojs/cli": "^3.6.31",
+    "@tarojs/webpack5-runner": "^3.6.31",
+    "@types/react": "^18.2.0",
+    "babel-preset-taro": "^3.6.31",
+    "eslint": "^8.50.0",
+    "eslint-config-taro": "^3.6.31",
+    "typescript": "^5.2.0",
+    "webpack": "^5.88.0"
+  }
+}

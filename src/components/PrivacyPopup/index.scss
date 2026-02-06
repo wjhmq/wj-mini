@@ -1,0 +1,94 @@
+.privacy-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .privacy-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .privacy-content {
+    position: relative;
+    width: 600rpx;
+    background: #fff;
+    border-radius: 16rpx;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+
+  .privacy-header {
+    padding: 40rpx 30rpx 20rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+
+    .privacy-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+    }
+  }
+
+  .privacy-body {
+    padding: 30rpx;
+    max-height: 400rpx;
+    overflow-y: auto;
+
+    .privacy-text {
+      font-size: 28rpx;
+      line-height: 1.8;
+      color: #666;
+      white-space: pre-wrap;
+    }
+  }
+
+  .privacy-footer {
+    display: flex;
+    border-top: 1rpx solid #f0f0f0;
+
+    .privacy-btn {
+      flex: 1;
+      height: 100rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30rpx;
+      transition: background-color 0.2s;
+
+      &:active {
+        opacity: 0.8;
+      }
+    }
+
+    .privacy-btn-cancel {
+      color: #666;
+      border-right: 1rpx solid #f0f0f0;
+    }
+
+    .privacy-btn-confirm {
+      color: #1296db;
+      font-weight: bold;
+    }
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

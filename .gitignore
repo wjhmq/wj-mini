@@ -31,3 +31,8 @@ Desktop.ini
 # 构建产物
 dist/
 build/
+
+# Taro
+.rn_temp/
+package-lock.json
+yarn.lock
