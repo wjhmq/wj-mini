@@ -1,0 +1,8 @@
+/* pages/webview/webview.wxss */
+page {
+  height: 100%;
+}
+
+.container {
+  height: 100%;
+}

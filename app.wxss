@@ -1,0 +1,48 @@
+/**app.wxss**/
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 公共样式 */
+.btn-primary {
+  background-color: #1296db;
+  color: #fff;
+}
+
+.btn-default {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-gray {
+  color: #999;
+}
+
+.mt-20 {
+  margin-top: 20rpx;
+}
+
+.mt-40 {
+  margin-top: 40rpx;
+}
+
+.mb-20 {
+  margin-bottom: 20rpx;
+}
+
+.mb-40 {
+  margin-bottom: 40rpx;
+}

@@ -1,0 +1,49 @@
+<!-- pages/home/home.wxml -->
+<view class="container">
+  <!-- 隐私协议弹框 -->
+  <privacy-popup show="{{showPrivacy}}" bind:agree="handlePrivacyAgree" bind:reject="handlePrivacyReject" />
+
+  <!-- 页面内容 -->
+  <view class="home-content">
+    <!-- Banner -->
+    <view class="banner">
+      <swiper class="banner-swiper" indicator-dots autoplay interval="3000" circular>
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="function-grid">
+      <view class="function-item" wx:for="{{functions}}" wx:key="id" bindtap="handleFunction" data-item="{{item}}">
+        <view class="function-icon" style="background-color: {{item.color}}">
+          <text class="icon-text">{{item.icon}}</text>
+        </view>
+        <text class="function-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 内容列表 -->
+    <view class="content-section">
+      <view class="section-header">
+        <text class="section-title">推荐内容</text>
+        <text class="section-more" bindtap="viewMore">更多 ></text>
+      </view>
+
+      <view class="content-list">
+        <view class="content-item" wx:for="{{contentList}}" wx:key="id" bindtap="viewContent" data-id="{{item.id}}">
+          <image class="content-cover" src="{{item.cover}}" mode="aspectFill" />
+          <view class="content-info">
+            <text class="content-title">{{item.title}}</text>
+            <text class="content-desc">{{item.desc}}</text>
+            <view class="content-meta">
+              <text class="meta-text">{{item.author}}</text>
+              <text class="meta-text">{{item.date}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

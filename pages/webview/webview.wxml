@@ -1,0 +1,4 @@
+<!-- pages/webview/webview.wxml -->
+<view class="container">
+  <web-view id="webview" src="{{h5Url}}" bindmessage="handleMessage" bindload="handleLoad" binderror="handleError"></web-view>
+</view>

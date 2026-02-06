@@ -1,0 +1,30 @@
+<!-- components/privacy-popup/privacy-popup.wxml -->
+<view class="privacy-mask" wx:if="{{show}}" catchtouchmove="preventTouchMove">
+  <view class="privacy-popup">
+    <view class="privacy-title">隐私保护指引</view>
+    <view class="privacy-content">
+      <text class="privacy-text">感谢您使用本小程序。我们非常重视您的隐私保护和个人信息保护。</text>
+
+      <view class="privacy-section">
+        <text class="section-title">我们会收集以下信息：</text>
+        <text class="section-item">• 位置信息：用于提供基于位置的服务</text>
+        <text class="section-item">• 相册权限：用于选择和保存图片</text>
+        <text class="section-item">• 用户信息：用于提供个性化服务</text>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">信息使用说明：</text>
+        <text class="section-item">• 我们会妥善保管您的个人信息</text>
+        <text class="section-item">• 不会与第三方共享您的信息</text>
+        <text class="section-item">• 仅用于提供更好的服务体验</text>
+      </view>
+
+      <text class="privacy-link" bindtap="viewDetail">查看完整隐私政策 ></text>
+    </view>
+
+    <view class="privacy-buttons">
+      <button class="btn-reject" bindtap="handleReject">不同意</button>
+      <button class="btn-agree" bindtap="handleAgree">同意</button>
+    </view>
+  </view>
+</view>
