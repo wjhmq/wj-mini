@@ -273,27 +273,99 @@ Taro 会自动将 `rpx` 转换为对应平台的单位：
 
 ## 🔧 配置说明
 
-### 分包配置 (app.config.js)
+### 分包配置 (src/app.config.js)
 
 ```javascript
-export default {
+export default defineAppConfig({
+  // 主包页面（TabBar 页面必须在主包）
   pages: [
-    'pages/home/index',
-    'pages/data/index',
-    'pages/mine/index'
+    'pages/home/index',      // 首页 - TabBar 页面
+    'pages/data/index',      // 资料页 - TabBar 页面
+    'pages/mine/index'       // 我的页面 - TabBar 页面
   ],
+
+  // 分包配置
   subPackages: [
     {
-      root: 'pages/login',
-      pages: ['index']
+      root: 'pages/login',    // 登录分包根目录
+      pages: [
+        'index'               // 登录页面，完整路径: /pages/login/index
+      ]
     },
     {
-      root: 'pages/webview',
-      pages: ['index']
+      root: 'pages/webview',  // webview 分包根目录
+      pages: [
+        'index'               // webview 页面，完整路径: /pages/webview/index
+      ]
     }
-  ]
-}
+  ],
+
+  // TabBar 配置（只能使用主包页面）
+  tabBar: {
+    list: [
+      {
+        pagePath: 'pages/home/index',
+        text: '首页',
+        iconPath: 'assets/images/home.png',
+        selectedIconPath: 'assets/images/home-active.png'
+      },
+      {
+        pagePath: 'pages/data/index',
+        text: '资料',
+        iconPath: 'assets/images/data.png',
+        selectedIconPath: 'assets/images/data-active.png'
+      },
+      {
+        pagePath: 'pages/mine/index',
+        text: '我的',
+        iconPath: 'assets/images/mine.png',
+        selectedIconPath: 'assets/images/mine-active.png'
+      }
+    ]
+  }
+})
 ```
+
+**配置说明：**
+- `pages`: 主包页面列表，第一个页面为启动页
+- `subPackages[].root`: 分包的根目录
+- `subPackages[].pages`: 该分包下的页面列表（相对于 root）
+- `tabBar.list[].pagePath`: 必须是主包中的页面路径
+
+### 页面路由说明
+
+#### 主包页面路径
+```javascript
+// 跳转到主包页面
+Taro.navigateTo({
+  url: '/pages/home/index'
+})
+
+// 切换 TabBar 页面（只能用 switchTab）
+Taro.switchTab({
+  url: '/pages/data/index'
+})
+```
+
+#### 分包页面路径
+```javascript
+// 跳转到登录页（分包页面）
+// 首次访问会自动下载 login 分包
+Taro.navigateTo({
+  url: '/pages/login/index'
+})
+
+// 跳转到 webview 页面（分包页面）
+Taro.navigateTo({
+  url: '/pages/webview/index?url=https://example.com'
+})
+```
+
+**路径规则：**
+- 主包页面：`/pages/{页面名}/index`
+- 分包页面：`/{分包根目录}/index`
+- 路径中**不包含** `.jsx` 或 `.js` 后缀
+- TabBar 页面跳转必须使用 `Taro.switchTab()`
 
 ### 代码分割 (config/index.js)
 

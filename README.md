@@ -17,6 +17,7 @@
 ## 📚 完整文档
 
 - **[TARO_REFACTOR.md](./TARO_REFACTOR.md)**: Taro 重构详细技术文档 ⭐
+- **[PROJECT_STRUCTURE_TARO.md](./PROJECT_STRUCTURE_TARO.md)**: 项目结构和分包详解 ⭐
 - **[REFACTOR_SUMMARY.md](./REFACTOR_SUMMARY.md)**: 重构总结和对比分析
 - **[H5_GUIDE.md](./H5_GUIDE.md)**: H5 页面打开方案
 - **[API.md](./API.md)**: API 接口文档
@@ -33,66 +34,65 @@
 
 **详细使用文档**: [H5_GUIDE.md](./H5_GUIDE.md)
 
-## 项目结构
+## Taro 项目结构
 
 ```
 wj-mini/
-├── app.js                      # 小程序入口文件
-├── app.json                    # 小程序全局配置
-├── app.wxss                    # 全局样式
-├── project.config.json         # 项目配置
-├── sitemap.json               # 站点地图配置
-├── pages/                     # 页面目录
-│   ├── home/                  # 首页（原生页面）
-│   │   ├── home.js
-│   │   ├── home.json
-│   │   ├── home.wxml
-│   │   └── home.wxss
-│   ├── data/                  # 资料页面（H5嵌入）
-│   │   ├── data.js
-│   │   ├── data.json
-│   │   ├── data.wxml
-│   │   └── data.wxss
-│   ├── mine/                  # 我的页面（原生页面）
-│   │   ├── mine.js
-│   │   ├── mine.json
-│   │   ├── mine.wxml
-│   │   └── mine.wxss
-│   ├── login/                 # 登录页面
-│   │   ├── login.js
-│   │   ├── login.json
-│   │   ├── login.wxml
-│   │   └── login.wxss
-│   └── webview/               # 通用H5页面容器
-│       ├── webview.js
-│       ├── webview.json
-│       ├── webview.wxml
-│       └── webview.wxss
-├── components/                # 组件目录
-│   └── privacy-popup/         # 隐私协议弹窗组件
-│       ├── privacy-popup.js
-│       ├── privacy-popup.json
-│       ├── privacy-popup.wxml
-│       └── privacy-popup.wxss
-├── utils/                     # 工具类目录
-│   ├── request.js            # 网络请求封装（含4001拦截）
-│   ├── auth.js               # 登录鉴权工具
-│   ├── permission.js         # 隐私权限工具（位置、相册等）
-│   ├── bridge.js             # 小程序与H5通信桥接
-│   └── navigator.js          # 页面跳转工具（含H5打开方法）
-├── h5/                        # H5页面目录
-│   └── data.html             # 资料H5页面（示例）
-└── assets/                    # 资源文件目录
-    └── images/               # 图片资源
-        ├── home.png          # 首页图标
-        ├── home-active.png   # 首页选中图标
-        ├── data.png          # 资料图标
-        ├── data-active.png   # 资料选中图标
-        ├── mine.png          # 我的图标
-        ├── mine-active.png   # 我的选中图标
-        ├── logo.png          # Logo
-        └── default-avatar.png # 默认头像
+├── config/                    # Taro 配置文件
+│   ├── index.js              # 主配置（分包、代码分割）
+│   ├── dev.js                # 开发环境配置
+│   └── prod.js               # 生产环境配置
+│
+├── src/                       # 源代码目录
+│   ├── app.jsx               # 应用入口（React）
+│   ├── app.config.js         # 小程序全局配置
+│   ├── app.scss              # 全局样式
+│   │
+│   ├── pages/                # 页面目录
+│   │   ├── home/            # 【主包】首页（TabBar）
+│   │   │   ├── index.jsx
+│   │   │   └── index.scss
+│   │   ├── data/            # 【主包】资料页（TabBar，web-view）
+│   │   │   ├── index.jsx
+│   │   │   └── index.scss
+│   │   ├── mine/            # 【主包】我的页面（TabBar）
+│   │   │   ├── index.jsx
+│   │   │   └── index.scss
+│   │   ├── login/           # 【分包】登录页
+│   │   │   ├── index.jsx
+│   │   │   └── index.scss
+│   │   └── webview/         # 【分包】通用 web-view
+│   │       ├── index.jsx
+│   │       └── index.scss
+│   │
+│   ├── components/          # 公共组件
+│   │   └── PrivacyPopup/   # 隐私协议弹窗
+│   │       ├── index.jsx
+│   │       └── index.scss
+│   │
+│   ├── store/               # 状态管理（Zustand）
+│   │   └── useUserStore.js # 用户状态 Store
+│   │
+│   ├── utils/               # 工具类
+│   │   ├── request.js      # 网络请求封装
+│   │   ├── permission.js   # 权限管理
+│   │   └── bridge.js       # H5 通信桥接
+│   │
+│   ├── assets/              # 静态资源
+│   │   └── images/         # 图片资源
+│   │
+│   └── h5/                  # H5 页面
+│       └── data.html       # 资料 H5 页面
+│
+├── dist/                     # 编译输出（微信开发者工具导入此目录）
+├── package.json             # 项目依赖
+└── 📚 文档目录
+    ├── TARO_REFACTOR.md
+    ├── PROJECT_STRUCTURE_TARO.md  ⭐ 详细结构说明
+    └── ...
 ```
+
+**详细结构说明**: 请查看 [PROJECT_STRUCTURE_TARO.md](./PROJECT_STRUCTURE_TARO.md)
 
 ## 功能特性
 

@@ -23,7 +23,7 @@ Page({
     contentList: [
       {
         id: 1,
-        title: '欢迎使用小程序',
+        title: '欢迎使用小程序1111',
         desc: '这是一个功能完整的小程序示例',
         cover: 'https://via.placeholder.com/200x150/1296db/ffffff?text=1',
         author: '管理员',
